@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomposição da Aprendizagem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(120deg, #1e88e5 0%, #0d47a1 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .visual-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .puzzle-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+        
+        .puzzle-piece {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: #ff9800;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .puzzle-piece:hover {
+            transform: scale(1.08);
+            z-index: 20;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .piece-1 {
+            top: 0;
+            left: 0;
+            background: linear-gradient(45deg, #1e88e5, #1565c0);
+        }
+        
+        .piece-2 {
+            top: 0;
+            left: 140px;
+            background: linear-gradient(45deg, #43a047, #2e7d32);
+        }
+        
+        .piece-3 {
+            top: 0;
+            left: 280px;
+            background: linear-gradient(45deg, #fbc02d, #f9a825);
+        }
+        
+        .piece-4 {
+            top: 140px;
+            left: 0;
+            background: linear-gradient(45deg, #ab47bc, #8e24aa);
+        }
+        
+        .piece-5 {
+            top: 140px;
+            left: 140px;
+            background: linear-gradient(45deg, #ff5722, #e64a19);
+        }
+        
+        .piece-6 {
+            top: 140px;
+            left: 280px;
+            background: linear-gradient(45deg, #5c6bc0, #3949ab);
+        }
+        
+        .piece-7 {
+            top: 280px;
+            left: 0;
+            background: linear-gradient(45deg, #26a69a, #00897b);
+        }
+        
+        .piece-8 {
+            top: 280px;
+            left: 140px;
+            background: linear-gradient(45deg, #7e57c2, #5e35b1);
+        }
+        
+        .piece-9 {
+            top: 280px;
+            left: 280px;
+            background: linear-gradient(45deg, #ef5350, #e53935);
+        }
+        
+        .concept-section {
+            width: 100%;
+            background-color: #f5f9ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #1a237e;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .elements-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .element {
+            width: 220px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .element:hover {
+            transform: translateY(-5px);
+        }
+        
+        .element-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .element h3 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+        
+        .element p {
+            font-size: 0.95rem;
+        }
+        
+        .quote-section {
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(120deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            border-left: 6px solid #1e88e5;
+            text-align: center;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #1565c0;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .puzzle-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .puzzle-piece {
+                width: 80px;
+                height: 80px;
+                font-size: 0.7rem;
+            }
+            
+            .piece-1, .piece-2, .piece-3 { top: 0; }
+            .piece-4, .piece-5, .piece-6 { top: 100px; }
+            .piece-7, .piece-8, .piece-9 { top: 200px; }
+            
+            .piece-1, .piece-4, .piece-7 { left: 0; }
+            .piece-2, .piece-5, .piece-8 { left: 100px; }
+            .piece-3, .piece-6, .piece-9 { left: 200px; }
+            
+            .elements-section {
+                gap: 15px;
+            }
+            
+            .element {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Recomposição da Aprendizagem</h1>
+            <div class="subtitle">Reconstruindo saberes e conectando conhecimentos</div>
+        </div>
+        
+        <div class="content">
+            <div class="visual-section">
+                <div class="puzzle-container">
+                    <div class="puzzle-piece piece-1">Conhecimento Prévio</div>
+                    <div class="puzzle-piece piece-2">Experiências</div>
+                    <div class="puzzle-piece piece-3">Reflexão</div>
+                    <div class="puzzle-piece piece-4">Colaboração</div>
+                    <div class="puzzle-piece piece-5">Aprendizagem Significativa</div>
+                    <div class="puzzle-piece piece-6">Contexto</div>
+                    <div class="puzzle-piece piece-7">Metacognição</div>
+                    <div class="puzzle-piece piece-8">Flexibilidade</div>
+                    <div class="puzzle-piece piece-9">Aplicação</div>
+                </div>
+            </div>
+            
+            <div class="concept-section">
+                <h2>O que é Recomposição da Aprendizagem?</h2>
+                <p>A recomposição da aprendizagem é um processo ativo de reconstrução do conhecimento, onde novos saberes se conectam com conhecimentos prévios, experiências e contextos, formando uma compreensão mais completa e significativa.</p>
+                <p>É uma abordagem que valoriza a integração de diferentes fontes de conhecimento, a reflexão sobre o processo de aprender e a aplicação prática dos conceitos assimilados.</p>
+            </div>
+            
+            <div class="elements-section">
+                <div class="element">
+                    <div class="element-icon">🧠</div>
+                    <h3>Integração</h3>
+                    <p>Conectar conhecimentos antigos e novos de forma coerente</p>
+                </div>
+                
+                <div class="element">
+                    <div class="element-icon">🔄</div>
+                    <h3>Reorganização</h3>
+                    <p>Estruturar o conhecimento de maneira lógica e acessível</p>
+                </div>
+                
+                <div class="element">
+                    <div class="element-icon">🌱</div>
+                    <h3>Crescimento</h3>
+                    <p>Desenvolvimento contínuo e orgânico do saber</p>
+                </div>
+            </div>
+            
+            <div class="quote-section">
+                <p class="quote">"Recompor é dar novos significados ao que já se sabe, integrando diferentes perspectivas para formar uma compreensão completa."</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adicionando interatividade às peças do quebra-cabeça
+        document.querySelectorAll('.puzzle-piece').forEach(piece => {
+            piece.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+                this.style.zIndex = '25';
+                
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.zIndex = '';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
